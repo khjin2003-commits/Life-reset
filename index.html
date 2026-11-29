@@ -1567,4 +1567,226 @@
     function saveEditedQuest() {
       const id = document.getElementById('editQuestId').value;
       const title = document.getElementById('editQuestTitle').value.trim();
-      const xp = parseInt(document.getElementById('editQuest
+      const xp = parseInt(document.getElementById('editQuestXp').value, 10);
+      const rawSubs = document.getElementById('editQuestSubsteps').value.trim();
+
+      if (!title || isNaN(xp) || xp <= 0) {
+        showToast('이름과 XP를 정확히 입력해주세요.');
+        return;
+      }
+
+      const q = appState.quests.find(item => item.id === id);
+      if (q) {
+        q.title = title;
+        q.xp = xp;
+        q.substeps = rawSubs ? rawSubs.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
+        saveStateToStorage();
+        renderAll();
+        showToast('퀘스트가 수정되었습니다.');
+      }
+      closeModal('editQuestModal');
+    }
+
+    function deleteQuest(questId) {
+      if (!confirm('이 퀘스트를 목록에서 삭제하시겠습니까? (기존 획득 경험치는 유지됩니다)')) return;
+      appState.quests = appState.quests.filter(q => q.id !== questId);
+      saveStateToStorage();
+      renderAll();
+      showToast('퀘스트가 삭제되었습니다.');
+    }
+
+    function unhideBonusQuest(questId) {
+      delete appState.bonusLastCompletedDate[questId];
+      saveStateToStorage();
+      renderAll();
+      showToast('보너스 퀘스트가 오늘 목록에 복귀했습니다.');
+    }
+
+    function addLevelThresholdRow() {
+      const levels = Object.keys(appState.levelThresholds).map(Number).sort((a, b) => a - b);
+      const nextLv = (levels[levels.length - 1] || 2) + 1;
+      const prevVal = appState.levelThresholds[nextLv - 1] || 150;
+      appState.levelThresholds[nextLv] = prevVal + 150;
+      renderSettingsView();
+    }
+
+    function saveLevelThresholds() {
+      const inputs = document.querySelectorAll('.level-threshold-input');
+      const updated = {};
+      let valid = true;
+      inputs.forEach(inp => {
+        const lv = Number(inp.dataset.level);
+        const val = parseInt(inp.value, 10);
+        if (isNaN(val) || val <= 0) valid = false;
+        updated[lv] = val;
+      });
+      if (!valid) {
+        showToast('모든 레벨 기준 XP는 1 이상이어야 합니다.');
+        return;
+      }
+      appState.levelThresholds = updated;
+      saveStateToStorage();
+      renderAll();
+      showToast('레벨별 경험치 기준이 저장되었습니다.');
+    }
+
+    function exportBackupJSON() {
+      const today = getLocalDateString();
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `life-reset-backup-${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('백업 JSON 파일이 생성되었습니다.');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed.level !== 'number' || !Array.isArray(parsed.quests) || !parsed.dailyLogs) {
+            throw new Error('올바르지 않은 백업 형식');
+          }
+          appState = parsed;
+          ensureTodayLog();
+          saveStateToStorage();
+          renderAll();
+          showToast('백업 데이터가 성공적으로 복원되었습니다!');
+        } catch (err) {
+          alert('백업 파일을 불러오는 중 오류가 발생했습니다: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetTodayChecks() {
+      const today = ensureTodayLog();
+      const todayLog = appState.dailyLogs[today];
+      if (todayLog.completedIds.length === 0) {
+        showToast('오늘 완료된 체크 기록이 없습니다.');
+        return;
+      }
+      if (!confirm('오늘 체크한 퀘스트를 모두 해제하고 오늘 획득한 XP를 회수할까요?')) return;
+
+      const refundTotal = todayLog.earnedXp;
+      todayLog.completedIds.forEach(id => {
+        if (appState.bonusLastCompletedDate[id] === today) {
+          delete appState.bonusLastCompletedDate[id];
+        }
+      });
+      todayLog.completedIds = [];
+      todayLog.earnedXp = 0;
+      todayLog.questSnapshots = {};
+
+      applyXpDelta(-refundTotal);
+      saveStateToStorage();
+      renderAll();
+      showToast('오늘 체크 기록이 초기화되었습니다.');
+    }
+
+    function openTotalResetModal() {
+      document.getElementById('resetConfirmInput').value = '';
+      document.getElementById('totalResetModal').classList.add('open');
+    }
+
+    function executeTotalReset() {
+      const val = document.getElementById('resetConfirmInput').value.trim();
+      if (val !== '초기화') {
+        showToast("'초기화'를 정확히 입력해주세요.");
+        return;
+      }
+      appState = createInitialState();
+      saveStateToStorage();
+      closeModal('totalResetModal');
+      renderAll();
+      showToast('LV.2 (115 XP) 초기 상태로 리셋되었습니다.');
+    }
+
+    function switchTab(viewId, btnEl) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      if (viewId === 'view-history') renderHistoryView();
+      if (viewId === 'view-manage') renderManageLists();
+      if (viewId === 'view-settings') renderSettingsView();
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    setInterval(() => {
+      if (!appState) return;
+      const currentDay = getLocalDateString();
+      if (appState.lastActiveDate !== currentDay) {
+        ensureTodayLog();
+        renderAll();
+        showToast('새로운 하루가 시작되어 일일 퀘스트가 갱신되었습니다!');
+      }
+    }, 30000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        saveStateToStorage();
+      } else if (document.visibilityState === 'visible' && appState) {
+        const currentDay = getLocalDateString();
+        if (appState.lastActiveDate !== currentDay) {
+          ensureTodayLog();
+          renderAll();
+        }
+      }
+    });
+
+    (async function initApp() {
+      const loaded = await loadStateFromStorage();
+      if (loaded) {
+        appState = loaded;
+        if (!appState.bonusLastCompletedDate) appState.bonusLastCompletedDate = {};
+        if (!appState.levelUpLogs) appState.levelUpLogs = [];
+        if (!appState.levelThresholds) appState.levelThresholds = Object.assign({}, DEFAULT_LEVEL_THRESHOLDS);
+      } else {
+        appState = createInitialState();
+        await saveStateToStorage();
+      }
+      ensureTodayLog();
+      renderAll();
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

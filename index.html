@@ -592,6 +592,88 @@
       color: var(--gold-bright);
     }
 
+    .retro-toggle-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+    }
+
+    .retro-quest-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.25);
+    }
+
+    .retro-group-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-main);
+      margin: 10px 0 6px 0;
+    }
+
+    .retro-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .retro-quest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      border-radius: 9px;
+      background: rgba(12, 18, 34, 0.85);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .retro-quest-row.completed {
+      border-color: rgba(52, 211, 153, 0.4);
+      background: rgba(16, 34, 34, 0.65);
+    }
+
+    .retro-quest-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .retro-check-mark {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border-radius: 5px;
+      border: 1.5px solid var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      color: #090c15;
+    }
+
+    .retro-quest-row.completed .retro-check-mark {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .retro-quest-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: keep-all;
+    }
+
+    .retro-quest-row.completed .retro-quest-name {
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -869,9 +951,9 @@
 
     <section id="view-history" class="view-section">
       <div class="panel-card">
-        <h3>📅 날짜별 결산 조회</h3>
+        <h3>📅 날짜별 결산 및 소급 완료</h3>
         <div class="form-row">
-          <label>조회할 날짜 선택</label>
+          <label>조회하거나 완료 처리할 날짜 선택</label>
           <input type="date" id="historyDatePicker" class="input-field" onchange="renderSelectedDateHistory()" />
         </div>
         <div id="selectedDateDetail"></div>
@@ -897,896 +979,4 @@
         <div id="levelThresholdList"></div>
         <div class="btn-group" style="margin-top:10px;">
           <button class="btn btn-outline btn-sm" onclick="addLevelThresholdRow()">+ 레벨 구간 추가</button>
-          <button class="btn btn-gold btn-sm" style="flex:1;" onclick="saveLevelThresholds()">기준표 저장</button>
-        </div>
-      </div>
-
-      <div class="panel-card">
-        <h3>💾 데이터 백업 및 복원 (JSON)</h3>
-        <p style="font-size:12px; color:var(--text-secondary); margin:0 0 12px 0; line-height:1.5;">
-          모든 데이터는 아이폰 내부에 저장됩니다. 기기 변경이나 Safari 캐시 삭제에 대비해 주기적으로 백업 파일을 저장하세요.
-        </p>
-        <div class="btn-group">
-          <button class="btn btn-gold" onclick="exportBackupJSON()">백업 파일 내보내기 (.json)</button>
-          <button class="btn btn-outline" style="width:100%;" onclick="document.getElementById('backupFileInput').click()">백업 파일 불러오기 (복원)</button>
-          <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(event)" />
-        </div>
-      </div>
-
-      <div class="panel-card">
-        <h3>⚠️ 초기화 관리</h3>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button class="btn btn-outline" onclick="confirmResetTodayChecks()">오늘 체크 기록만 초기화</button>
-          <button class="btn btn-danger" onclick="openTotalResetModal()">누적 경험치 및 레벨 전체 초기화</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="view-quests" onclick="switchTab('view-quests', this)">
-      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      <span>퀘스트</span>
-    </button>
-    <button class="nav-btn" data-target="view-manage" onclick="switchTab('view-manage', this)">
-      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-      <span>퀘스트 관리</span>
-    </button>
-    <button class="nav-btn" data-target="view-history" onclick="switchTab('view-history', this)">
-      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>결산 기록</span>
-    </button>
-    <button class="nav-btn" data-target="view-settings" onclick="switchTab('view-settings', this)">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>설정</span>
-    </button>
-  </nav>
-
-  <div class="modal-backdrop" id="editQuestModal">
-    <div class="modal-box">
-      <h3 class="modal-title">퀘스트 수정</h3>
-      <input type="hidden" id="editQuestId" />
-      <div class="form-row">
-        <label>퀘스트 이름</label>
-        <input type="text" id="editQuestTitle" class="input-field" />
-      </div>
-      <div class="form-row">
-        <label>보상 XP</label>
-        <input type="number" id="editQuestXp" class="input-field" min="1" max="9999" />
-      </div>
-      <div class="form-row">
-        <label>세부 항목 (줄바꿈으로 구분)</label>
-        <textarea id="editQuestSubsteps" class="textarea-field" rows="3"></textarea>
-      </div>
-      <div class="btn-group" style="margin-top:14px;">
-        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('editQuestModal')">취소</button>
-        <button class="btn btn-gold" style="flex:1;" onclick="saveEditedQuest()">저장</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="totalResetModal">
-    <div class="modal-box">
-      <h3 class="modal-title" style="color:var(--crimson);">⚠️ 누적 경험치 초기화 확인</h3>
-      <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin:0 0 12px 0;">
-        초기화하면 레벨이 <strong style="color:#fff;">LV.2 (115 XP)</strong> 초기 상태로 되돌아가며 모든 완료 기록이 삭제됩니다.<br/>
-        계속하려면 아래 입력창에 <strong style="color:var(--gold-bright);">초기화</strong> 를 입력하세요.
-      </p>
-      <div class="form-row">
-        <input type="text" id="resetConfirmInput" class="input-field" placeholder="'초기화' 입력" />
-      </div>
-      <div class="btn-group" style="margin-top:12px;">
-        <button class="btn btn-outline" style="flex:1;" onclick="closeModal('totalResetModal')">취소</button>
-        <button class="btn btn-danger" style="flex:1;" onclick="executeTotalReset()">완전 초기화</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="levelup-overlay" id="levelupOverlay" onclick="closeLevelUpOverlay()">
-    <div class="levelup-crown">👑</div>
-    <div class="levelup-heading">LEVEL UP!</div>
-    <div class="levelup-sub" id="levelupMessage">LV.2 → LV.3 달성!</div>
-    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:22px;">남은 경험치는 다음 레벨로 자동 이월되었습니다.</p>
-    <button class="btn btn-gold" style="width:auto; padding:11px 28px;">모험 계속하기</button>
-  </div>
-
-  <div class="toast" id="toastMsg"></div>
-
-  <script>
-    function getLocalDateString(dateObj = new Date()) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function getYesterdayDateString(todayStr) {
-      const [y, m, d] = todayStr.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      dt.setDate(dt.getDate() - 1);
-      return getLocalDateString(dt);
-    }
-
-    const DEFAULT_LEVEL_THRESHOLDS = {
-      1: 100,
-      2: 150,
-      3: 220,
-      4: 300,
-      5: 400,
-      6: 520,
-      7: 660,
-      8: 820,
-      9: 1000,
-      10: 1200
-    };
-
-    const DEFAULT_QUESTS = [
-      {
-        id: 'main_1',
-        type: 'main',
-        title: '기상 및 하루 시작',
-        xp: 15,
-        substeps: [
-          '09:00~10:00 기상',
-          '5분간 환기',
-          '침구류 정리',
-          '물 한 잔 마시기'
-        ]
-      },
-      { id: 'main_2', type: 'main', title: '컴활 1급 필기 11강', xp: 20, substeps: [] },
-      { id: 'main_3', type: 'main', title: '컴활 기출문제 5개', xp: 15, substeps: [] },
-      { id: 'main_4', type: 'main', title: '독서 5페이지', xp: 10, substeps: [] },
-      { id: 'main_5', type: 'main', title: '운동 또는 신체활동', xp: 20, substeps: [] },
-      { id: 'main_6', type: 'main', title: '식단 기록', xp: 10, substeps: [] },
-      { id: 'main_7', type: 'main', title: '취침 준비 및 하루 마무리', xp: 10, substeps: [] },
-
-      { id: 'bonus_1', type: 'bonus', title: '우똥이 산책', xp: 15, substeps: [] },
-      { id: 'bonus_2', type: 'bonus', title: '랑이 발톱 깎기', xp: 15, substeps: [] },
-      { id: 'bonus_3', type: 'bonus', title: '허벅지 털 밀기', xp: 10, substeps: [] },
-      { id: 'bonus_4', type: 'bonus', title: '비계 정리', xp: 10, substeps: [] },
-      { id: 'bonus_5', type: 'bonus', title: '변기 청소', xp: 15, substeps: [] },
-      { id: 'bonus_6', type: 'bonus', title: '설거지', xp: 10, substeps: [] },
-      { id: 'bonus_7', type: 'bonus', title: '신발장 청소', xp: 15, substeps: [] },
-      { id: 'bonus_8', type: 'bonus', title: '패드 갈기', xp: 10, substeps: [] },
-      { id: 'bonus_9', type: 'bonus', title: '분리수거', xp: 10, substeps: [] },
-      { id: 'bonus_10', type: 'bonus', title: '음식물 쓰레기 버리기', xp: 10, substeps: [] },
-      { id: 'bonus_11', type: 'bonus', title: '일반 쓰레기 버리기', xp: 10, substeps: [] },
-      { id: 'bonus_12', type: 'bonus', title: '방 청소', xp: 15, substeps: [] },
-      { id: 'bonus_13', type: 'bonus', title: '바닥 정리', xp: 10, substeps: [] }
-    ];
-
-    function createInitialState() {
-      const today = getLocalDateString();
-      return {
-        version: 1,
-        level: 2,
-        currentLevelXp: 115,
-        totalXp: 115,
-        levelThresholds: Object.assign({}, DEFAULT_LEVEL_THRESHOLDS),
-        quests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
-        dailyLogs: {
-          [today]: {
-            completedIds: [],
-            earnedXp: 0,
-            questSnapshots: {}
-          }
-        },
-        bonusLastCompletedDate: {},
-        levelUpLogs: [],
-        lastActiveDate: today
-      };
-    }
-
-    const DB_NAME = 'LifeResetDB';
-    const STORE_NAME = 'appStateStore';
-    const STATE_KEY = 'life_reset_main_state';
-    let appState = null;
-
-    function openDatabase() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) {
-          reject(new Error('IndexedDB 미지원'));
-          return;
-        }
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME);
-          }
-        };
-        request.onsuccess = (e) => resolve(e.target.result);
-        request.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    async function loadStateFromStorage() {
-      try {
-        const db = await openDatabase();
-        const data = await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.get(STATE_KEY);
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        });
-        if (data) return data;
-      } catch (err) {}
-
-      try {
-        const raw = localStorage.getItem(STATE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-
-      return null;
-    }
-
-    async function saveStateToStorage() {
-      if (!appState) return;
-      try {
-        localStorage.setItem(STATE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-
-      try {
-        const db = await openDatabase();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(STORE_NAME, 'readwrite');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.put(appState, STATE_KEY);
-          req.onsuccess = () => resolve();
-          req.onerror = () => reject(req.error);
-        });
-      } catch (err) {}
-    }
-
-    function ensureTodayLog() {
-      const today = getLocalDateString();
-      if (!appState.dailyLogs[today]) {
-        appState.dailyLogs[today] = {
-          completedIds: [],
-          earnedXp: 0,
-          questSnapshots: {}
-        };
-      }
-      if (appState.lastActiveDate !== today) {
-        appState.lastActiveDate = today;
-        saveStateToStorage();
-      }
-      return today;
-    }
-
-    function isBonusQuestVisibleToday(questId, todayStr) {
-      const todayLog = appState.dailyLogs[todayStr];
-      if (todayLog && todayLog.completedIds.includes(questId)) {
-        return true;
-      }
-      const lastDone = appState.bonusLastCompletedDate[questId];
-      if (!lastDone) return true;
-      const yesterdayStr = getYesterdayDateString(todayStr);
-      if (lastDone === yesterdayStr) {
-        return false;
-      }
-      return true;
-    }
-
-    function getThresholdForLevel(lv) {
-      if (appState.levelThresholds[lv]) {
-        return Number(appState.levelThresholds[lv]);
-      }
-      const definedLevels = Object.keys(appState.levelThresholds).map(Number).sort((a, b) => a - b);
-      const maxLv = definedLevels[definedLevels.length - 1] || 2;
-      const baseReq = Number(appState.levelThresholds[maxLv] || 150);
-      return baseReq + (lv - maxLv) * 200;
-    }
-
-    function getRankTitle(lv) {
-      if (lv <= 2) return '각성한 탐험가';
-      if (lv <= 4) return '강철 의지의 수련생';
-      if (lv <= 6) return '질서의 집행자';
-      if (lv <= 9) return '그림자 군단장';
-      return '운명을 개척한 군주';
-    }
-
-    function applyXpDelta(deltaXp) {
-      const prevLevel = appState.level;
-      appState.totalXp = Math.max(0, appState.totalXp + deltaXp);
-      appState.currentLevelXp += deltaXp;
-
-      while (appState.currentLevelXp >= getThresholdForLevel(appState.level)) {
-        const req = getThresholdForLevel(appState.level);
-        appState.currentLevelXp -= req;
-        appState.level += 1;
-      }
-
-      while (appState.currentLevelXp < 0 && appState.level > 1) {
-        appState.level -= 1;
-        const prevReq = getThresholdForLevel(appState.level);
-        appState.currentLevelXp += prevReq;
-      }
-      if (appState.currentLevelXp < 0) {
-        appState.currentLevelXp = 0;
-      }
-
-      if (appState.level > prevLevel) {
-        const today = getLocalDateString();
-        appState.levelUpLogs.unshift({
-          date: today,
-          fromLevel: prevLevel,
-          toLevel: appState.level,
-          totalXp: appState.totalXp,
-          timestamp: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
-        });
-        triggerLevelUpAnimation(prevLevel, appState.level);
-      }
-    }
-
-    function triggerLevelUpAnimation(fromLv, toLv) {
-      const overlay = document.getElementById('levelupOverlay');
-      document.getElementById('levelupMessage').textContent = `LV.${fromLv} → LV.${toLv} 달성!`;
-      overlay.classList.add('show');
-    }
-
-    function closeLevelUpOverlay() {
-      document.getElementById('levelupOverlay').classList.remove('show');
-    }
-
-    function toggleQuest(questId) {
-      const today = ensureTodayLog();
-      const todayLog = appState.dailyLogs[today];
-      const quest = appState.quests.find(q => q.id === questId);
-      if (!quest) return;
-
-      const idx = todayLog.completedIds.indexOf(questId);
-      if (idx === -1) {
-        todayLog.completedIds.push(questId);
-        const gained = Number(quest.xp);
-        todayLog.earnedXp += gained;
-        todayLog.questSnapshots[questId] = {
-          title: quest.title,
-          type: quest.type,
-          xp: gained
-        };
-
-        if (quest.type === 'bonus') {
-          appState.bonusLastCompletedDate[questId] = today;
-        }
-
-        applyXpDelta(gained);
-        showToast(`+${gained} XP 획득! (${quest.title})`);
-      } else {
-        todayLog.completedIds.splice(idx, 1);
-        const snap = todayLog.questSnapshots[questId];
-        const refundXp = snap ? Number(snap.xp) : Number(quest.xp);
-        todayLog.earnedXp = Math.max(0, todayLog.earnedXp - refundXp);
-        delete todayLog.questSnapshots[questId];
-
-        if (quest.type === 'bonus') {
-          if (appState.bonusLastCompletedDate[questId] === today) {
-            delete appState.bonusLastCompletedDate[questId];
-          }
-        }
-
-        applyXpDelta(-refundXp);
-        showToast(`-${refundXp} XP 회수됨`);
-      }
-
-      saveStateToStorage();
-      renderAll();
-    }
-
-    function renderHeaderAndSummary() {
-      const today = ensureTodayLog();
-      const todayLog = appState.dailyLogs[today];
-      const reqXp = getThresholdForLevel(appState.level);
-      const remainXp = Math.max(0, reqXp - appState.currentLevelXp);
-      const pct = Math.min(100, Math.max(0, (appState.currentLevelXp / reqXp) * 100));
-
-      document.getElementById('headerDateText').textContent = today;
-      document.getElementById('displayLevel').textContent = `LV.${appState.level}`;
-      document.getElementById('displayRankTitle').textContent = getRankTitle(appState.level);
-      document.getElementById('displayCurrentXp').textContent = appState.currentLevelXp;
-      document.getElementById('displayNextLevelXp').textContent = reqXp;
-      document.getElementById('xpBarFill').style.width = `${pct}%`;
-      document.getElementById('displayRemainingXp').textContent = `다음 레벨까지 ${remainXp} XP 남음`;
-      document.getElementById('displayTotalXp').textContent = appState.totalXp;
-
-      const mainQuests = appState.quests.filter(q => q.type === 'main');
-      const completedMainCount = mainQuests.filter(q => todayLog.completedIds.includes(q.id)).length;
-      const completedBonusCount = todayLog.completedIds.filter(id => {
-        const q = appState.quests.find(item => item.id === id);
-        if (q) return q.type === 'bonus';
-        const snap = todayLog.questSnapshots[id];
-        return snap && snap.type === 'bonus';
-      }).length;
-
-      document.getElementById('mainQuestCounter').textContent = `${completedMainCount} / ${mainQuests.length} 완료`;
-      document.getElementById('bonusQuestCounter').textContent = `${completedBonusCount}개 완료`;
-
-      document.getElementById('summaryDateLabel').textContent = today;
-      document.getElementById('sumMainCount').textContent = `${completedMainCount} / ${mainQuests.length}`;
-      document.getElementById('sumBonusCount').textContent = `${completedBonusCount}개`;
-      document.getElementById('sumTodayXp').textContent = `+${todayLog.earnedXp} XP`;
-      document.getElementById('sumLevelTotal').textContent = `LV.${appState.level} (${appState.totalXp} XP)`;
-      document.getElementById('sumRemainXp').textContent = `${remainXp} XP (LV.${appState.level + 1} 목표: ${reqXp} XP)`;
-    }
-
-    function createQuestCardElement(quest, isCompleted) {
-      const card = document.createElement('div');
-      card.className = `quest-card${isCompleted ? ' completed' : ''}`;
-      card.onclick = () => toggleQuest(quest.id);
-
-      let substepsHtml = '';
-      if (quest.substeps && quest.substeps.length > 0) {
-        substepsHtml = `<ul class="quest-substeps">${quest.substeps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>`;
-      }
-
-      card.innerHTML = `
-        <div class="quest-checkbox">
-          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        </div>
-        <div class="quest-body">
-          <div class="quest-top-line">
-            <div class="quest-title">${escapeHtml(quest.title)}</div>
-            <div class="quest-xp-pill">+${quest.xp} XP</div>
-          </div>
-          ${substepsHtml}
-        </div>
-      `;
-      return card;
-    }
-
-    function renderQuestLists() {
-      const today = ensureTodayLog();
-      const todayLog = appState.dailyLogs[today];
-
-      const mainContainer = document.getElementById('mainQuestList');
-      const bonusContainer = document.getElementById('bonusQuestList');
-      mainContainer.innerHTML = '';
-      bonusContainer.innerHTML = '';
-
-      const mainQuests = appState.quests.filter(q => q.type === 'main');
-      if (mainQuests.length === 0) {
-        mainContainer.innerHTML = '<div class="empty-state">등록된 메인 퀘스트가 없습니다.</div>';
-      } else {
-        mainQuests.forEach(q => {
-          const done = todayLog.completedIds.includes(q.id);
-          mainContainer.appendChild(createQuestCardElement(q, done));
-        });
-      }
-
-      const bonusQuests = appState.quests.filter(q => q.type === 'bonus' && isBonusQuestVisibleToday(q.id, today));
-      if (bonusQuests.length === 0) {
-        bonusContainer.innerHTML = '<div class="empty-state">오늘 수행 가능한 보너스 퀘스트가 모두 완료되었거나 없습니다.</div>';
-      } else {
-        bonusQuests.forEach(q => {
-          const done = todayLog.completedIds.includes(q.id);
-          bonusContainer.appendChild(createQuestCardElement(q, done));
-        });
-      }
-    }
-
-    function renderManageLists() {
-      const today = getLocalDateString();
-      const yesterday = getYesterdayDateString(today);
-      const mainManage = document.getElementById('manageMainList');
-      const bonusManage = document.getElementById('manageBonusList');
-      mainManage.innerHTML = '';
-      bonusManage.innerHTML = '';
-
-      appState.quests.forEach(q => {
-        const item = document.createElement('div');
-        item.className = 'manage-item';
-
-        const hiddenTomorrowNote = (q.type === 'bonus' && appState.bonusLastCompletedDate[q.id] === yesterday)
-          ? ' <span style="color:#f87171;">(어제 완료로 오늘 숨김됨)</span>'
-          : '';
-
-        item.innerHTML = `
-          <div class="manage-item-info">
-            <div class="manage-item-title">${escapeHtml(q.title)}</div>
-            <div class="manage-item-meta">보상: +${q.xp} XP${hiddenTomorrowNote}</div>
-          </div>
-          <div class="btn-group">
-            ${hiddenTomorrowNote ? `<button class="btn btn-outline btn-sm" onclick="unhideBonusQuest('${q.id}')">복귀</button>` : ''}
-            <button class="btn btn-outline btn-sm" onclick="openEditQuestModal('${q.id}')">수정</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteQuest('${q.id}')">삭제</button>
-          </div>
-        `;
-
-        if (q.type === 'main') {
-          mainManage.appendChild(item);
-        } else {
-          bonusManage.appendChild(item);
-        }
-      });
-    }
-
-    function renderHistoryView() {
-      const today = getLocalDateString();
-      const picker = document.getElementById('historyDatePicker');
-      if (!picker.value) {
-        picker.value = today;
-      }
-      renderSelectedDateHistory();
-
-      const recentContainer = document.getElementById('recentHistoryList');
-      const dates = Object.keys(appState.dailyLogs).sort((a, b) => b.localeCompare(a));
-      if (dates.length === 0) {
-        recentContainer.innerHTML = '<div class="empty-state">저장된 일일 기록이 없습니다.</div>';
-      } else {
-        recentContainer.innerHTML = dates.slice(0, 14).map(dateStr => {
-          const log = appState.dailyLogs[dateStr];
-          const count = log.completedIds.length;
-          return `
-            <div class="history-item" onclick="selectHistoryDate('${dateStr}')" style="cursor:pointer;">
-              <div class="history-header">
-                <span class="history-date">${dateStr} ${dateStr === today ? '(오늘)' : ''}</span>
-                <span class="history-xp">+${log.earnedXp} XP (${count}개 완료)</span>
-              </div>
-              <div class="history-tags">
-                ${count === 0 ? '<span class="history-tag">완료한 퀘스트 없음</span>' : log.completedIds.map(id => {
-                  const snap = log.questSnapshots[id];
-                  const q = appState.quests.find(item => item.id === id);
-                  const name = snap ? snap.title : (q ? q.title : id);
-                  const isBonus = (snap && snap.type === 'bonus') || (q && q.type === 'bonus');
-                  return `<span class="history-tag ${isBonus ? 'bonus' : ''}">${escapeHtml(name)}</span>`;
-                }).join('')}
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      const lvContainer = document.getElementById('levelUpHistoryList');
-      if (!appState.levelUpLogs || appState.levelUpLogs.length === 0) {
-        lvContainer.innerHTML = '<div class="empty-state">아직 기록된 레벨업 내역이 없습니다. 첫 레벨업에 도전하세요!</div>';
-      } else {
-        lvContainer.innerHTML = appState.levelUpLogs.map(log => `
-          <div class="history-item">
-            <div class="history-header">
-              <span class="history-date">👑 LV.${log.fromLevel} → LV.${log.toLevel} 달성</span>
-              <span style="font-size:11.5px; color:var(--text-secondary);">${log.date} ${log.timestamp || ''}</span>
-            </div>
-            <div style="font-size:12px; color:var(--text-secondary);">달성 시점 누적 경험치: <strong style="color:var(--gold-bright);">${log.totalXp} XP</strong></div>
-          </div>
-        `).join('');
-      }
-    }
-
-    function selectHistoryDate(dateStr) {
-      document.getElementById('historyDatePicker').value = dateStr;
-      renderSelectedDateHistory();
-    }
-
-    function renderSelectedDateHistory() {
-      const dateStr = document.getElementById('historyDatePicker').value;
-      const container = document.getElementById('selectedDateDetail');
-      const log = appState.dailyLogs[dateStr];
-
-      if (!log) {
-        container.innerHTML = `<div class="empty-state">${dateStr} 날짜의 기록이 없습니다.</div>`;
-        return;
-      }
-
-      let mainDone = 0;
-      let bonusDone = 0;
-      const tagsHtml = log.completedIds.map(id => {
-        const snap = log.questSnapshots[id];
-        const q = appState.quests.find(item => item.id === id);
-        const title = snap ? snap.title : (q ? q.title : id);
-        const xp = snap ? snap.xp : (q ? q.xp : 0);
-        const type = snap ? snap.type : (q ? q.type : 'main');
-        if (type === 'bonus') bonusDone++;
-        else mainDone++;
-        return `<span class="history-tag ${type === 'bonus' ? 'bonus' : ''}">${escapeHtml(title)} (+${xp} XP)</span>`;
-      }).join('');
-
-      container.innerHTML = `
-        <div class="history-item" style="border-color:var(--border-gold); margin-top:6px;">
-          <div class="history-header">
-            <span class="history-date">📜 ${dateStr} 결산</span>
-            <span class="history-xp">총 +${log.earnedXp} XP 획득</span>
-          </div>
-          <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:8px;">
-            메인 퀘스트: <strong style="color:#fff;">${mainDone}개</strong> · 보너스 퀘스트: <strong style="color:var(--gold-bright);">${bonusDone}개</strong>
-          </div>
-          <div class="history-tags">
-            ${tagsHtml || '<span class="history-tag">완료된 퀘스트가 없습니다.</span>'}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSettingsView() {
-      const container = document.getElementById('levelThresholdList');
-      const levels = Object.keys(appState.levelThresholds).map(Number).sort((a, b) => a - b);
-      container.innerHTML = levels.map(lv => `
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;">
-          <span style="font-size:13px; font-weight:700; color:var(--gold-bright); min-width:115px;">LV.${lv} → LV.${lv + 1}</span>
-          <input type="number" class="input-field level-threshold-input" data-level="${lv}" value="${appState.levelThresholds[lv]}" min="10" style="padding:7px 10px;" />
-          <span style="font-size:12px; color:var(--text-secondary);">XP</span>
-        </div>
-      `).join('');
-    }
-
-    function renderAll() {
-      renderHeaderAndSummary();
-      renderQuestLists();
-      renderManageLists();
-      renderHistoryView();
-      renderSettingsView();
-    }
-
-    function addNewQuest() {
-      const type = document.getElementById('newQuestType').value;
-      const title = document.getElementById('newQuestTitle').value.trim();
-      const xp = parseInt(document.getElementById('newQuestXp').value, 10);
-      const rawSubs = document.getElementById('newQuestSubsteps').value.trim();
-
-      if (!title) {
-        showToast('퀘스트 이름을 입력해주세요.');
-        return;
-      }
-      if (isNaN(xp) || xp <= 0) {
-        showToast('올바른 XP 수치를 입력해주세요.');
-        return;
-      }
-
-      const substeps = rawSubs
-        ? rawSubs.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
-        : [];
-
-      const newQuest = {
-        id: `${type}_${Date.now()}`,
-        type,
-        title,
-        xp,
-        substeps
-      };
-
-      appState.quests.push(newQuest);
-      saveStateToStorage();
-
-      document.getElementById('newQuestTitle').value = '';
-      document.getElementById('newQuestSubsteps').value = '';
-      showToast('새 퀘스트가 등록되었습니다!');
-      renderAll();
-    }
-
-    function openEditQuestModal(questId) {
-      const q = appState.quests.find(item => item.id === questId);
-      if (!q) return;
-      document.getElementById('editQuestId').value = q.id;
-      document.getElementById('editQuestTitle').value = q.title;
-      document.getElementById('editQuestXp').value = q.xp;
-      document.getElementById('editQuestSubsteps').value = (q.substeps || []).join('\n');
-      document.getElementById('editQuestModal').classList.add('open');
-    }
-
-    function saveEditedQuest() {
-      const id = document.getElementById('editQuestId').value;
-      const title = document.getElementById('editQuestTitle').value.trim();
-      const xp = parseInt(document.getElementById('editQuestXp').value, 10);
-      const rawSubs = document.getElementById('editQuestSubsteps').value.trim();
-
-      if (!title || isNaN(xp) || xp <= 0) {
-        showToast('이름과 XP를 정확히 입력해주세요.');
-        return;
-      }
-
-      const q = appState.quests.find(item => item.id === id);
-      if (q) {
-        q.title = title;
-        q.xp = xp;
-        q.substeps = rawSubs ? rawSubs.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : [];
-        saveStateToStorage();
-        renderAll();
-        showToast('퀘스트가 수정되었습니다.');
-      }
-      closeModal('editQuestModal');
-    }
-
-    function deleteQuest(questId) {
-      if (!confirm('이 퀘스트를 목록에서 삭제하시겠습니까? (기존 획득 경험치는 유지됩니다)')) return;
-      appState.quests = appState.quests.filter(q => q.id !== questId);
-      saveStateToStorage();
-      renderAll();
-      showToast('퀘스트가 삭제되었습니다.');
-    }
-
-    function unhideBonusQuest(questId) {
-      delete appState.bonusLastCompletedDate[questId];
-      saveStateToStorage();
-      renderAll();
-      showToast('보너스 퀘스트가 오늘 목록에 복귀했습니다.');
-    }
-
-    function addLevelThresholdRow() {
-      const levels = Object.keys(appState.levelThresholds).map(Number).sort((a, b) => a - b);
-      const nextLv = (levels[levels.length - 1] || 2) + 1;
-      const prevVal = appState.levelThresholds[nextLv - 1] || 150;
-      appState.levelThresholds[nextLv] = prevVal + 150;
-      renderSettingsView();
-    }
-
-    function saveLevelThresholds() {
-      const inputs = document.querySelectorAll('.level-threshold-input');
-      const updated = {};
-      let valid = true;
-      inputs.forEach(inp => {
-        const lv = Number(inp.dataset.level);
-        const val = parseInt(inp.value, 10);
-        if (isNaN(val) || val <= 0) valid = false;
-        updated[lv] = val;
-      });
-      if (!valid) {
-        showToast('모든 레벨 기준 XP는 1 이상이어야 합니다.');
-        return;
-      }
-      appState.levelThresholds = updated;
-      saveStateToStorage();
-      renderAll();
-      showToast('레벨별 경험치 기준이 저장되었습니다.');
-    }
-
-    function exportBackupJSON() {
-      const today = getLocalDateString();
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `life-reset-backup-${today}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('백업 JSON 파일이 생성되었습니다.');
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (typeof parsed.level !== 'number' || !Array.isArray(parsed.quests) || !parsed.dailyLogs) {
-            throw new Error('올바르지 않은 백업 형식');
-          }
-          appState = parsed;
-          ensureTodayLog();
-          saveStateToStorage();
-          renderAll();
-          showToast('백업 데이터가 성공적으로 복원되었습니다!');
-        } catch (err) {
-          alert('백업 파일을 불러오는 중 오류가 발생했습니다: ' + err.message);
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    function confirmResetTodayChecks() {
-      const today = ensureTodayLog();
-      const todayLog = appState.dailyLogs[today];
-      if (todayLog.completedIds.length === 0) {
-        showToast('오늘 완료된 체크 기록이 없습니다.');
-        return;
-      }
-      if (!confirm('오늘 체크한 퀘스트를 모두 해제하고 오늘 획득한 XP를 회수할까요?')) return;
-
-      const refundTotal = todayLog.earnedXp;
-      todayLog.completedIds.forEach(id => {
-        if (appState.bonusLastCompletedDate[id] === today) {
-          delete appState.bonusLastCompletedDate[id];
-        }
-      });
-      todayLog.completedIds = [];
-      todayLog.earnedXp = 0;
-      todayLog.questSnapshots = {};
-
-      applyXpDelta(-refundTotal);
-      saveStateToStorage();
-      renderAll();
-      showToast('오늘 체크 기록이 초기화되었습니다.');
-    }
-
-    function openTotalResetModal() {
-      document.getElementById('resetConfirmInput').value = '';
-      document.getElementById('totalResetModal').classList.add('open');
-    }
-
-    function executeTotalReset() {
-      const val = document.getElementById('resetConfirmInput').value.trim();
-      if (val !== '초기화') {
-        showToast("'초기화'를 정확히 입력해주세요.");
-        return;
-      }
-      appState = createInitialState();
-      saveStateToStorage();
-      closeModal('totalResetModal');
-      renderAll();
-      showToast('LV.2 (115 XP) 초기 상태로 리셋되었습니다.');
-    }
-
-    function switchTab(viewId, btnEl) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
-
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-
-      if (viewId === 'view-history') renderHistoryView();
-      if (viewId === 'view-manage') renderManageLists();
-      if (viewId === 'view-settings') renderSettingsView();
-    }
-
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove('open');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toastMsg');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('show');
-      }, 2200);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    setInterval(() => {
-      if (!appState) return;
-      const currentDay = getLocalDateString();
-      if (appState.lastActiveDate !== currentDay) {
-        ensureTodayLog();
-        renderAll();
-        showToast('새로운 하루가 시작되어 일일 퀘스트가 갱신되었습니다!');
-      }
-    }, 30000);
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') {
-        saveStateToStorage();
-      } else if (document.visibilityState === 'visible' && appState) {
-        const currentDay = getLocalDateString();
-        if (appState.lastActiveDate !== currentDay) {
-          ensureTodayLog();
-          renderAll();
-        }
-      }
-    });
-
-    (async function initApp() {
-      const loaded = await loadStateFromStorage();
-      if (loaded) {
-        appState = loaded;
-        if (!appState.bonusLastCompletedDate) appState.bonusLastCompletedDate = {};
-        if (!appState.levelUpLogs) appState.levelUpLogs = [];
-        if (!appState.levelThresholds) appState.levelThresholds = Object.assign({}, DEFAULT_LEVEL_THRESHOLDS);
-      } else {
-        appState = createInitialState();
-        await saveStateToStorage();
-      }
-      ensureTodayLog();
-      renderAll();
-
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./service-worker.js').catch(() => {});
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+          <button class="btn btn

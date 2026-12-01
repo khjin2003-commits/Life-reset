@@ -848,19 +848,19 @@
     <div class="level-panel">
       <div class="level-info-row">
         <div class="level-badge">
-          <span class="lv-tag" id="displayLevel">LV.2</span>
+          <span class="lv-tag" id="displayLevel">LV.1</span>
           <span class="rank-title" id="displayRankTitle">각성한 탐험가</span>
         </div>
         <div class="xp-numbers">
-          <span id="displayCurrentXp">115</span> / <span id="displayNextLevelXp">150</span> XP
+          <span id="displayCurrentXp">0</span> / <span id="displayNextLevelXp">100</span> XP
         </div>
       </div>
       <div class="xp-bar-track">
         <div class="xp-bar-fill" id="xpBarFill"></div>
       </div>
       <div class="xp-sub-row">
-        <span id="displayRemainingXp">다음 레벨까지 35 XP 남음</span>
-        <span>총 누적 <strong id="displayTotalXp" style="color:var(--gold-bright)">115</strong> XP</span>
+        <span id="displayRemainingXp">다음 레벨까지 100 XP 남음</span>
+        <span>총 누적 <strong id="displayTotalXp" style="color:var(--gold-bright)">0</strong> XP</span>
       </div>
     </div>
   </header>
@@ -870,7 +870,7 @@
     <section id="view-quests" class="view-section active">
       <div class="section-header">
         <div class="section-title">메인 퀘스트 (일일)</div>
-        <div class="section-meta" id="mainQuestCounter">0 / 7 완료</div>
+        <div class="section-meta" id="mainQuestCounter">0 / 1 완료</div>
       </div>
       <div class="quest-list" id="mainQuestList"></div>
 
@@ -888,7 +888,7 @@
         <div class="summary-grid">
           <div class="stat-box">
             <div class="stat-label">완료한 메인 퀘스트</div>
-            <div class="stat-value" id="sumMainCount">0 / 7</div>
+            <div class="stat-value" id="sumMainCount">0 / 1</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">완료한 보너스 퀘스트</div>
@@ -900,11 +900,11 @@
           </div>
           <div class="stat-box">
             <div class="stat-label">현재 레벨 / 누적 XP</div>
-            <div class="stat-value gold" id="sumLevelTotal">LV.2 (115 XP)</div>
+            <div class="stat-value gold" id="sumLevelTotal">LV.1 (0 XP)</div>
           </div>
           <div class="stat-box" style="grid-column: span 2;">
             <div class="stat-label">다음 레벨까지 남은 XP</div>
-            <div class="stat-value" id="sumRemainXp">35 XP (LV.3 목표: 150 XP)</div>
+            <div class="stat-value" id="sumRemainXp">100 XP (LV.2 목표: 100 XP)</div>
           </div>
         </div>
       </div>
@@ -1052,7 +1052,7 @@
     <div class="modal-box">
       <h3 class="modal-title" style="color:var(--crimson);">⚠️ 누적 경험치 초기화 확인</h3>
       <p style="font-size:13px; color:var(--text-secondary); line-height:1.5; margin:0 0 12px 0;">
-        초기화하면 레벨이 <strong style="color:#fff;">LV.2 (115 XP)</strong> 초기 상태로 되돌아가며 모든 완료 기록이 삭제됩니다.<br/>
+        초기화하면 레벨이 <strong style="color:#fff;">LV.1 (0 XP)</strong> 초기 상태로 되돌아가며 모든 완료 기록이 삭제됩니다.<br/>
         계속하려면 아래 입력창에 <strong style="color:var(--gold-bright);">초기화</strong> 를 입력하세요.
       </p>
       <div class="form-row">
@@ -1068,7 +1068,7 @@
   <div class="levelup-overlay" id="levelupOverlay" onclick="closeLevelUpOverlay()">
     <div class="levelup-crown">👑</div>
     <div class="levelup-heading">LEVEL UP!</div>
-    <div class="levelup-sub" id="levelupMessage">LV.2 → LV.3 달성!</div>
+    <div class="levelup-sub" id="levelupMessage">LV.1 → LV.2 달성!</div>
     <p style="font-size:13px; color:var(--text-secondary); margin-bottom:22px;">남은 경험치는 다음 레벨로 자동 이월되었습니다.</p>
     <button class="btn btn-gold" style="width:auto; padding:11px 28px;">모험 계속하기</button>
   </div>
@@ -1110,41 +1110,21 @@
         title: '기상 및 하루 시작',
         xp: 15,
         substeps: [
-          '09:00~10:00 기상',
+          '알람 끄고 일어나기',
           '5분간 환기',
           '침구류 정리',
           '물 한 잔 마시기'
         ]
-      },
-      { id: 'main_2', type: 'main', title: '컴활 1급 필기 11강', xp: 20, substeps: [] },
-      { id: 'main_3', type: 'main', title: '컴활 기출문제 5개', xp: 15, substeps: [] },
-      { id: 'main_4', type: 'main', title: '독서 5페이지', xp: 10, substeps: [] },
-      { id: 'main_5', type: 'main', title: '운동 또는 신체활동', xp: 20, substeps: [] },
-      { id: 'main_6', type: 'main', title: '식단 기록', xp: 10, substeps: [] },
-      { id: 'main_7', type: 'main', title: '취침 준비 및 하루 마무리', xp: 10, substeps: [] },
-
-      { id: 'bonus_1', type: 'bonus', title: '우똥이 산책', xp: 15, substeps: [] },
-      { id: 'bonus_2', type: 'bonus', title: '랑이 발톱 깎기', xp: 15, substeps: [] },
-      { id: 'bonus_3', type: 'bonus', title: '허벅지 털 밀기', xp: 10, substeps: [] },
-      { id: 'bonus_4', type: 'bonus', title: '비계 정리', xp: 10, substeps: [] },
-      { id: 'bonus_5', type: 'bonus', title: '변기 청소', xp: 15, substeps: [] },
-      { id: 'bonus_6', type: 'bonus', title: '설거지', xp: 10, substeps: [] },
-      { id: 'bonus_7', type: 'bonus', title: '신발장 청소', xp: 15, substeps: [] },
-      { id: 'bonus_8', type: 'bonus', title: '패드 갈기', xp: 10, substeps: [] },
-      { id: 'bonus_9', type: 'bonus', title: '분리수거', xp: 10, substeps: [] },
-      { id: 'bonus_10', type: 'bonus', title: '음식물 쓰레기 버리기', xp: 10, substeps: [] },
-      { id: 'bonus_11', type: 'bonus', title: '일반 쓰레기 버리기', xp: 10, substeps: [] },
-      { id: 'bonus_12', type: 'bonus', title: '방 청소', xp: 15, substeps: [] },
-      { id: 'bonus_13', type: 'bonus', title: '바닥 정리', xp: 10, substeps: [] }
+      }
     ];
 
     function createInitialState() {
       const today = getLocalDateString();
       return {
         version: 1,
-        level: 2,
-        currentLevelXp: 115,
-        totalXp: 115,
+        level: 1,
+        currentLevelXp: 0,
+        totalXp: 0,
         levelThresholds: Object.assign({}, DEFAULT_LEVEL_THRESHOLDS),
         quests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
         dailyLogs: {
@@ -1463,7 +1443,7 @@
 
       const mainQuests = appState.quests.filter(q => q.type === 'main');
       if (mainQuests.length === 0) {
-        mainContainer.innerHTML = '<div class="empty-state">등록된 메인 퀘스트가 없습니다.</div>';
+        mainContainer.innerHTML = '<div class="empty-state">등록된 메인 퀘스트가 없습니다. [퀘스트 관리] 탭에서 추가해보세요!</div>';
       } else {
         mainQuests.forEach(q => {
           const done = todayLog.completedIds.includes(q.id);
@@ -1473,7 +1453,7 @@
 
       const bonusQuests = appState.quests.filter(q => q.type === 'bonus' && isBonusQuestVisibleToday(q.id, today));
       if (bonusQuests.length === 0) {
-        bonusContainer.innerHTML = '<div class="empty-state">오늘 수행 가능한 보너스 퀘스트가 모두 완료되었거나 없습니다.</div>';
+        bonusContainer.innerHTML = '<div class="empty-state">등록된 보너스 퀘스트가 없거나 오늘 수행 가능한 항목을 모두 완료했습니다.</div>';
       } else {
         bonusQuests.forEach(q => {
           const done = todayLog.completedIds.includes(q.id);
@@ -1516,6 +1496,13 @@
           bonusManage.appendChild(item);
         }
       });
+
+      if (!mainManage.hasChildNodes()) {
+        mainManage.innerHTML = '<div class="empty-state">등록된 메인 퀘스트가 없습니다.</div>';
+      }
+      if (!bonusManage.hasChildNodes()) {
+        bonusManage.innerHTML = '<div class="empty-state">등록된 보너스 퀘스트가 없습니다.</div>';
+      }
     }
 
     function renderHistoryView() {
@@ -1877,7 +1864,7 @@
       saveStateToStorage();
       closeModal('totalResetModal');
       renderAll();
-      showToast('LV.2 (115 XP) 초기 상태로 리셋되었습니다.');
+      showToast('LV.1 (0 XP) 초기 상태로 리셋되었습니다.');
     }
 
     function switchTab(viewId, btnEl) {
